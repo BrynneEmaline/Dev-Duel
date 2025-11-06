@@ -1,13 +1,37 @@
-<div
-  style="
+<div style="
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 20vh;
-  "
->
+  ">
   <app-text-input (usernameChange)="receiveUsername($event)"></app-text-input>
   <br />
   <br />
   <button class="submit-button" (click)="onSubmit()">Inspect</button>
+</div>
+
+<div *ngIf="userData" style="margin-top: 3vh; text-align: center;">
+  <h2>{{userData.name || userData.username }}</h2>
+
+  <img [src]="userData.avatar_url" alt="Profile picture" width="120" style="border-radius: 50%;" />
+
+  <p>{{ userData.bio }}</p>
+  <p>Location: {{ userData.location }}</p>
+  <p>Followers: {{ userData.followers }}</p>
+  <p>Following: {{ userData.following }}</p>
+  <p>Public Repos: {{ userData['public-repos'] }}</p>
+  <p>Perfect Repos: {{ userData['perfect-repos'] }}</p>
+  <p>Total Stars: {{ userData['total-stars'] }}</p>
+  <p>Highest Starred: {{ userData['highest-starred'] }}</p>
+  <p>Favorite Language: {{ userData['favorite-language'] }}</p>
+
+  <h3>Titles</h3>
+  <ul style="list-style-position: inside; padding: 0; text-align: center;">
+    <li *ngFor="let title of userData.titles"> {{ title }}
+    </li>
+  </ul>
+</div>
+
+<div *ngIf="error" style="color: red; margin-top: 2vh;">
+  {{ error }}
 </div>
